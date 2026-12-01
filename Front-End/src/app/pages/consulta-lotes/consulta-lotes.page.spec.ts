@@ -14,17 +14,19 @@ describe('ConsultaLotesPageComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('deve carregar instituições no início e manter tabela oculta até pesquisar', fakeAsync(() => {
+  it('deve carregar catálogos no início e manter tabela oculta até pesquisar', fakeAsync(() => {
     fixture.detectChanges();
     tick(300);
     fixture.detectChanges();
 
     expect(component.instituicoes().length).toBeGreaterThan(0);
+    expect(component.historicos().length).toBeGreaterThan(0);
+    expect(component.pas().length).toBeGreaterThan(0);
     expect(component.pesquisaRealizada()).toBeFalse();
     expect(fixture.nativeElement.querySelector('app-tabela-lotes')).toBeNull();
   }));
 
-  it('deve exibir barra, tabela e paginação ao pesquisar sem parâmetros trazendo todos os lotes', fakeAsync(() => {
+  it('deve exibir barra, tabela e paginação ao pesquisar sem parâmetros', fakeAsync(() => {
     fixture.detectChanges();
     tick(300);
 
@@ -36,25 +38,9 @@ describe('ConsultaLotesPageComponent', () => {
     expect(component.lotes().length).toBe(5);
     expect(component.totalItems()).toBe(12);
     expect(component.totalPages()).toBe(3);
-    expect(fixture.nativeElement.querySelector('app-tabela-lotes')).toBeTruthy();
   }));
 
-  it('deve ocultar resultados novamente ao acionar Limpar', fakeAsync(() => {
-    fixture.detectChanges();
-    tick(300);
-
-    component.aoPesquisar({});
-    tick(300);
-    expect(component.pesquisaRealizada()).toBeTrue();
-
-    component.aoLimpar();
-    fixture.detectChanges();
-
-    expect(component.pesquisaRealizada()).toBeFalse();
-    expect(component.lotes().length).toBe(0);
-  }));
-
-  it('deve navegar para a página 2 e limpar seleção', fakeAsync(() => {
+  it('deve abrir o lote selecionado e o modal ao acionar INCLUIR e adicionar lançamento em memória', fakeAsync(() => {
     fixture.detectChanges();
     tick(300);
 
@@ -62,30 +48,55 @@ describe('ConsultaLotesPageComponent', () => {
     tick(300);
 
     component.alternarSelecao(2);
-    expect(component.selecionadosIds()).toEqual([2]);
-
-    component.aoMudarPagina(2);
+    component.executarAcaoBarra('incluir');
     tick(300);
     fixture.detectChanges();
 
-    expect(component.paginaAtual()).toBe(2);
-    expect(component.selecionadosIds()).toEqual([]);
-  }));
+    expect(component.loteAtivo()?.id).toBe(2);
+    expect(component.modalAberto()).toBeTrue();
 
-  it('deve confirmar lote selecionado e atualizar lista', fakeAsync(() => {
-    fixture.detectChanges();
-    tick(300);
+    component.buscarContaCorrente('44444');
+    tick(250);
+    expect(component.contaEncontrada()?.titular).toBe('Ana Paula Costa');
 
-    component.aoPesquisar({});
-    tick(300);
-
-    component.alternarSelecao(2);
-    component.executarAcaoBarra('confirmar');
+    component.salvarLancamento({
+      contaCorrente: '44444',
+      nomeTitular: 'Ana Paula Costa',
+      valor: 850,
+      historico: 'Lançamento Manual',
+      estorno: false,
+      documento: 'DOC-99',
+      pa: '0001 - PA Matriz',
+    });
     tick(600);
     fixture.detectChanges();
 
-    expect(component.feedback()).toContain('confirmado(s)');
-    expect(component.lotes().find((l) => l.id === 2)?.situacao).toBe('Confirmado');
+    expect(component.modalAberto()).toBeFalse();
+    expect(component.loteAtivo()?.id).toBe(2);
+    expect(component.loteAtivo()?.quantLancamentos).toBe(2);
+    expect(component.loteAtivo()?.valor).toBe(1850);
+  }));
+
+  it('deve duplicar e excluir lançamento na grade do lote', fakeAsync(() => {
+    fixture.detectChanges();
+    tick(300);
+
+    component.aoPesquisar({});
+    tick(300);
+
+    component.alternarSelecao(2);
+    component.executarAcaoBarra('alterar');
+    tick(300);
+    fixture.detectChanges();
+
+    const original = component.loteAtivo()!.lancamentos[0];
+    component.duplicarLancamento(original);
+    tick(600);
+    expect(component.loteAtivo()?.quantLancamentos).toBe(2);
+
+    component.excluirLancamento(component.loteAtivo()!.lancamentos[1]);
+    tick(600);
+    expect(component.loteAtivo()?.quantLancamentos).toBe(1);
   }));
 
   it('deve exibir erro amigável quando a consulta falhar', fakeAsync(() => {

@@ -65,3 +65,12 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE6_tabela_paginacao.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 6 (`feat(tabela): implementa barra de acoes, tabela de lotes, pipes pt-BR e paginacao`)
+
+## Fase 7 — Tela 2: Modal "Incluir Lançamento" e Grade de Lançamentos
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE7_modal_lancamento.md`) e mockup (Passo 2)
+- [x] Criar `shared/components/lancamento-modal/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Criar `shared/components/lote-lancamentos/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Integrar fluxo completo na `pages/consulta-lotes/`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE7_modal_lancamento.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 7 (`feat(lancamentos): implementa grade de lancamentos do lote e modal Incluir Lancamento`)

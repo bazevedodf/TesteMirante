@@ -1,0 +1,215 @@
+<div class="modal-backdrop" (click)="fechar.emit()">
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-lancamento-titulo"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="modal__header">
+      <h2 id="modal-lancamento-titulo" class="modal__title">
+        {{ tituloModal() }}
+      </h2>
+      <button
+        type="button"
+        class="modal__close"
+        aria-label="Fechar modal"
+        [disabled]="salvando()"
+        (click)="fechar.emit()"
+      >
+        &times;
+      </button>
+    </header>
+
+    <form class="modal__body" [formGroup]="form" (ngSubmit)="aoConfirmar()" novalidate>
+      <section class="secao">
+        <h3 class="secao__titulo">Conta Corrente</h3>
+
+        <div class="campo">
+          <label class="campo__label" for="contaCorrente">
+            Conta Corrente <span class="campo__req">*</span>
+          </label>
+          <div class="conta-busca">
+            <div class="conta-busca__input-wrap">
+              <input
+                id="contaCorrente"
+                type="text"
+                placeholder="Ex.: 44444"
+                class="campo__control"
+                [class.campo__control--erro]="campoInvalido('contaCorrente') || !!erroConta()"
+                formControlName="contaCorrente"
+              />
+              <button
+                type="button"
+                class="conta-busca__btn"
+                aria-label="Buscar conta corrente"
+                [disabled]="somenteLeitura() || buscandoConta()"
+                (click)="aoBuscarConta()"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="conta-busca__titular">
+              @if (buscandoConta()) {
+                <span class="conta-busca__loading">Buscando conta...</span>
+              } @else if (contaValidada()) {
+                <span class="conta-busca__nome">{{ contaEncontrada()?.titular }}</span>
+              } @else if (erroConta()) {
+                <span class="conta-busca__erro" role="alert">{{ erroConta() }}</span>
+              } @else {
+                <span class="conta-busca__hint">Informe o número e clique na lupa</span>
+              }
+            </div>
+          </div>
+          @if (campoInvalido('contaCorrente')) {
+            <p class="campo__erro" role="alert">A conta corrente é obrigatória.</p>
+          }
+        </div>
+
+        <div class="secao__grid">
+          <div class="campo">
+            <label class="campo__label" for="valorLancamento">
+              Valor <span class="campo__req">*</span>
+            </label>
+            <input
+              id="valorLancamento"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+              appBrlCurrencyMask
+              class="campo__control"
+              [class.campo__control--erro]="campoInvalido('valor')"
+              formControlName="valor"
+            />
+            @if (campoInvalido('valor')) {
+              <p class="campo__erro" role="alert">
+                Informe um valor maior que zero.
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="historicoLancamento">
+              Histórico <span class="campo__req">*</span>
+            </label>
+            <select
+              id="historicoLancamento"
+              class="campo__control"
+              [class.campo__control--erro]="campoInvalido('historico')"
+              formControlName="historico"
+            >
+              @for (hist of historicos(); track hist.codigo) {
+                <option [value]="hist.descricao">{{ hist.descricao }}</option>
+              }
+            </select>
+            @if (campoInvalido('historico')) {
+              <p class="campo__erro" role="alert">O histórico é obrigatório.</p>
+            }
+          </div>
+        </div>
+
+        <div class="campo campo--checkbox">
+          <label class="checkbox-label" for="estornoLancamento">
+            <input
+              id="estornoLancamento"
+              type="checkbox"
+              formControlName="estorno"
+            />
+            <span>Estorno</span>
+          </label>
+        </div>
+
+        <div class="secao__grid">
+          <div class="campo">
+            <label class="campo__label" for="documentoLancamento">
+              Documento <span class="campo__req">*</span>
+            </label>
+            <input
+              id="documentoLancamento"
+              type="text"
+              placeholder="Ex.: DOC-2026-001"
+              class="campo__control"
+              [class.campo__control--erro]="campoInvalido('documento')"
+              formControlName="documento"
+            />
+            @if (campoInvalido('documento')) {
+              <p class="campo__erro" role="alert">O documento é obrigatório.</p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="situacaoLancamento">Situação</label>
+            <input
+              id="situacaoLancamento"
+              type="text"
+              readonly
+              class="campo__control campo__control--readonly"
+              [value]="lancamentoInicial()?.situacao ?? 'Pendente'"
+            />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="descricaoLancamento">Descrição</label>
+          <textarea
+            id="descricaoLancamento"
+            rows="3"
+            placeholder="Observações do lançamento (opcional)"
+            class="campo__control campo__control--textarea"
+            formControlName="descricao"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h3 class="secao__titulo">Documento CSC</h3>
+
+        <div class="campo">
+          <label class="campo__label" for="paLancamento">
+            PA <span class="campo__req">*</span>
+          </label>
+          <select
+            id="paLancamento"
+            class="campo__control"
+            [class.campo__control--erro]="campoInvalido('pa')"
+            formControlName="pa"
+          >
+            <option value="">Selecione...</option>
+            @for (paItem of pas(); track paItem.codigo) {
+              <option [value]="paItem.descricao">{{ paItem.descricao }}</option>
+            }
+          </select>
+          @if (campoInvalido('pa')) {
+            <p class="campo__erro" role="alert">O PA é obrigatório.</p>
+          }
+        </div>
+      </section>
+
+      <footer class="modal__footer">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="salvando()"
+          (click)="fechar.emit()"
+        >
+          {{ somenteLeitura() ? 'Fechar' : 'Cancelar' }}
+        </button>
+
+        @if (!somenteLeitura()) {
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="!podeConfirmar()"
+          >
+            {{ salvando() ? 'Salvando...' : textoBotaoConfirmar() }}
+          </button>
+        }
+      </footer>
+    </form>
+  </div>
+</div>
+

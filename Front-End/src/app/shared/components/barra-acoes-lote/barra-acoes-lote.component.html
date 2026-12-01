@@ -39,7 +39,7 @@
   <button
     type="button"
     class="toolbar__btn toolbar__btn--primary"
-    [disabled]="carregando()"
+    [disabled]="!exatamenteUmSelecionado()"
     (click)="emitir('incluir')"
   >
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">

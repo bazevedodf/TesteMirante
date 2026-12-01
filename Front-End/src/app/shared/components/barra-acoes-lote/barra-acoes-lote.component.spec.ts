@@ -14,7 +14,7 @@ describe('BarraAcoesLoteComponent', () => {
     component = fixture.componentInstance;
   });
 
-  it('deve habilitar apenas INCLUIR quando nenhum lote estiver selecionado', () => {
+  it('deve desabilitar todos os botões quando nenhum lote estiver selecionado', () => {
     fixture.componentRef.setInput('quantidadeSelecionados', 0);
     fixture.detectChanges();
 
@@ -25,7 +25,7 @@ describe('BarraAcoesLoteComponent', () => {
     const porTexto = (texto: string) =>
       botoes.find((b) => b.textContent?.includes(texto));
 
-    expect(porTexto('INCLUIR')?.disabled).toBeFalse();
+    expect(porTexto('INCLUIR')?.disabled).toBeTrue();
     expect(porTexto('CONFIRMAR')?.disabled).toBeTrue();
     expect(porTexto('ENVIAR')?.disabled).toBeTrue();
     expect(porTexto('ALTERAR')?.disabled).toBeTrue();
@@ -47,8 +47,9 @@ describe('BarraAcoesLoteComponent', () => {
     expect(component.exatamenteUmSelecionado()).toBeFalse();
   });
 
-  it('deve emitir a ação correspondente ao clicar em INCLUIR', () => {
+  it('deve emitir a ação correspondente ao clicar em INCLUIR com 1 lote selecionado', () => {
     const spy = spyOn(component.acao, 'emit');
+    fixture.componentRef.setInput('quantidadeSelecionados', 1);
     fixture.detectChanges();
 
     const btnIncluir = Array.from(

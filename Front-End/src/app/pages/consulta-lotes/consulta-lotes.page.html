@@ -1,11 +1,4 @@
 <section class="consulta-lotes" aria-label="Consulta de Lotes Outros Créditos/Débitos">
-  <app-filtros-lote
-    [instituicoes]="instituicoes()"
-    [carregando]="carregando()"
-    (pesquisar)="aoPesquisar($event)"
-    (limpar)="aoLimpar()"
-  />
-
   @if (erro()) {
     <div class="consulta-lotes__alerta consulta-lotes__alerta--erro" role="alert">
       <span>{{ erro() }}</span>
@@ -24,26 +17,63 @@
     </div>
   }
 
-  @if (pesquisaRealizada()) {
-    <app-barra-acoes-lote
-      [quantidadeSelecionados]="selecionadosIds().length"
+  @if (loteAtivo(); as lote) {
+    <app-lote-lancamentos
+      [lote]="lote"
+      [somenteLeitura]="loteSomenteLeitura()"
       [carregando]="carregando()"
-      (acao)="executarAcaoBarra($event)"
+      (incluir)="abrirModalIncluir()"
+      (alterar)="abrirModalAlterar($event)"
+      (visualizar)="abrirModalVisualizar($event)"
+      (duplicar)="duplicarLancamento($event)"
+      (excluir)="excluirLancamento($event)"
+      (voltar)="voltarParaConsulta()"
+    />
+  } @else {
+    <app-filtros-lote
+      [instituicoes]="instituicoes()"
+      [carregando]="carregando()"
+      (pesquisar)="aoPesquisar($event)"
+      (limpar)="aoLimpar()"
     />
 
-    <app-tabela-lotes
-      [lotes]="lotes()"
-      [selecionadosIds]="selecionadosIds()"
-      [carregando]="carregando()"
-      (alternarSelecao)="alternarSelecao($event)"
-      (alternarTodos)="alternarTodos($event)"
-    />
+    @if (pesquisaRealizada()) {
+      <app-barra-acoes-lote
+        [quantidadeSelecionados]="selecionadosIds().length"
+        [carregando]="carregando()"
+        (acao)="executarAcaoBarra($event)"
+      />
 
-    <app-paginacao
-      [paginaAtual]="paginaAtual()"
-      [totalPages]="totalPages()"
-      [totalItems]="totalItems()"
-      (mudarPagina)="aoMudarPagina($event)"
+      <app-tabela-lotes
+        [lotes]="lotes()"
+        [selecionadosIds]="selecionadosIds()"
+        [carregando]="carregando()"
+        (alternarSelecao)="alternarSelecao($event)"
+        (alternarTodos)="alternarTodos($event)"
+      />
+
+      <app-paginacao
+        [paginaAtual]="paginaAtual()"
+        [totalPages]="totalPages()"
+        [totalItems]="totalItems()"
+        (mudarPagina)="aoMudarPagina($event)"
+      />
+    }
+  }
+
+  @if (modalAberto()) {
+    <app-lancamento-modal
+      [modo]="modoModal()"
+      [lancamentoInicial]="lancamentoEmEdicao()"
+      [historicos]="historicos()"
+      [pas]="pas()"
+      [contaEncontrada]="contaEncontrada()"
+      [erroConta]="erroConta()"
+      [buscandoConta]="buscandoConta()"
+      [salvando]="salvandoLancamento()"
+      (buscarConta)="buscarContaCorrente($event)"
+      (confirmar)="salvarLancamento($event)"
+      (fechar)="fecharModal()"
     />
   }
 </section>

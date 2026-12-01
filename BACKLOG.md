@@ -16,7 +16,7 @@
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ⏳ Pendente | — | — |
+| **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ⏳ Pendente | — | — |
 
 ---
@@ -55,9 +55,9 @@
 - [x] Implementar paginação (`<<`, `<`, página, `>`, `>>`) e testes (`Teste/FASE6_tabela_paginacao.md`) — `01/12/2026`
 
 ### Fase 7 — Tela 2: Modal "Incluir Lançamento" e Grade de Lançamentos
-- [ ] Implementar fluxo/grade de lançamentos do lote (`Visualizar`, `Incluir`, `Alterar`, `Excluir`, `Duplicar`)
-- [ ] Implementar modal `"Incluir Lançamento"` com busca de Conta Corrente (lupa + titular), máscara BRL e validações reativas
-- [ ] Implementar ações principais da barra (`Confirmar`, `Enviar`, `Visualizar Justificativa`)
+- [x] Implementar fluxo/grade de lançamentos do lote (`Visualizar`, `Incluir`, `Alterar`, `Excluir`, `Duplicar`) — `01/12/2026`
+- [x] Implementar modal `"Incluir Lançamento"` com busca de Conta Corrente (lupa + debounce + titular), máscara BRL e validações reativas — `01/12/2026`
+- [x] Integrar ações principais da barra (`Confirmar`, `Enviar`, `Visualizar Justificativa`, `Incluir`, `Alterar`, `Visualizar`) e testes (`Teste/FASE7_modal_lancamento.md`) — `01/12/2026`
 
 ### Fase 8 — Qualidade, Testes e Entrega Final
 - [ ] Loading state, tratamento de erro simulado e acessibilidade básica (`aria-*`, teclado)

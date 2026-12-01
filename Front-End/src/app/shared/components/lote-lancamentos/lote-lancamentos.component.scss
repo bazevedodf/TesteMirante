@@ -1,0 +1,187 @@
+.lote-painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.lote-card,
+.lancamentos-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.lote-card__header,
+.lancamentos-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lote-card__title,
+.lancamentos-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-table-header);
+}
+
+.lote-card__badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-table-header);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.lote-card__dados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.dado {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dado__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.dado__valor {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+
+  &--destaque {
+    color: var(--color-primary-dark);
+  }
+}
+
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.tabela__head {
+  background-color: var(--color-table-header);
+  color: var(--color-text-inverse);
+}
+
+.tabela__th {
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--check {
+    width: 48px;
+    text-align: center;
+  }
+
+  &--num {
+    text-align: right;
+  }
+}
+
+.tabela__row {
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  &--selecionada {
+    background-color: var(--color-row-selected);
+  }
+}
+
+.tabela__td {
+  padding: 0.6875rem 0.875rem;
+  white-space: nowrap;
+
+  &--check {
+    text-align: center;
+  }
+
+  &--num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabela__vazio {
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.lancamentos-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-toolbar-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.lancamentos-card__actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.375rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.btn--primary {
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn--secondary {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+

@@ -1,5 +1,14 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { FiltroLote, InstituicaoOption, Lote } from '../../core/models';
+import {
+  ContaCorrente,
+  FiltroLote,
+  HistoricoOption,
+  InstituicaoOption,
+  Lancamento,
+  LancamentoFormPayload,
+  Lote,
+  PaOption,
+} from '../../core/models';
 import { DominioService } from '../../core/services/dominio.service';
 import { LoteService } from '../../core/services/lote.service';
 import {
@@ -7,6 +16,11 @@ import {
   BarraAcoesLoteComponent,
 } from '../../shared/components/barra-acoes-lote/barra-acoes-lote.component';
 import { FiltrosLoteComponent } from '../../shared/components/filtros-lote/filtros-lote.component';
+import {
+  LancamentoModalComponent,
+  ModoLancamentoModal,
+} from '../../shared/components/lancamento-modal/lancamento-modal.component';
+import { LoteLancamentosComponent } from '../../shared/components/lote-lancamentos/lote-lancamentos.component';
 import { PaginacaoComponent } from '../../shared/components/paginacao/paginacao.component';
 import { TabelaLotesComponent } from '../../shared/components/tabela-lotes/tabela-lotes.component';
 
@@ -17,6 +31,8 @@ import { TabelaLotesComponent } from '../../shared/components/tabela-lotes/tabel
     BarraAcoesLoteComponent,
     TabelaLotesComponent,
     PaginacaoComponent,
+    LoteLancamentosComponent,
+    LancamentoModalComponent,
   ],
   templateUrl: './consulta-lotes.page.html',
   styleUrl: './consulta-lotes.page.scss',
@@ -28,6 +44,9 @@ export class ConsultaLotesPageComponent implements OnInit {
   readonly pageSize = 5;
 
   readonly instituicoes = signal<InstituicaoOption[]>([]);
+  readonly historicos = signal<HistoricoOption[]>([]);
+  readonly pas = signal<PaOption[]>([]);
+
   readonly lotes = signal<Lote[]>([]);
   readonly selecionadosIds = signal<number[]>([]);
   readonly paginaAtual = signal(1);
@@ -39,9 +58,26 @@ export class ConsultaLotesPageComponent implements OnInit {
   readonly feedback = signal<string | null>(null);
   readonly filtroAtual = signal<FiltroLote>({});
 
+  // Estado da Tela 2 (Lote / Grade de Lançamentos + Modal)
+  readonly loteAtivo = signal<Lote | null>(null);
+  readonly loteSomenteLeitura = signal(false);
+  readonly modalAberto = signal(false);
+  readonly modoModal = signal<ModoLancamentoModal>('incluir');
+  readonly lancamentoEmEdicao = signal<Lancamento | null>(null);
+  readonly contaEncontrada = signal<ContaCorrente | null>(null);
+  readonly erroConta = signal<string | null>(null);
+  readonly buscandoConta = signal(false);
+  readonly salvandoLancamento = signal(false);
+
   ngOnInit(): void {
     this.dominioService.listarInstituicoes().subscribe({
       next: (lista) => this.instituicoes.set(lista),
+    });
+    this.dominioService.listarHistoricos().subscribe({
+      next: (lista) => this.historicos.set(lista),
+    });
+    this.dominioService.listarPas().subscribe({
+      next: (lista) => this.pas.set(lista),
     });
   }
 
@@ -134,13 +170,155 @@ export class ConsultaLotesPageComponent implements OnInit {
       }
 
       case 'incluir':
+        this.carregando.set(true);
+        this.loteService.obterLotePorId(ids[0]).subscribe({
+          next: (lote) => {
+            this.carregando.set(false);
+            this.loteAtivo.set(lote);
+            this.loteSomenteLeitura.set(false);
+            this.abrirModalIncluir();
+          },
+        });
+        break;
+
       case 'alterar':
       case 'visualizar':
-        this.feedback.set(
-          `Ação "${acao.toUpperCase()}" pronta — o fluxo de Lançamentos e Modal será conectado na Fase 7.`
-        );
+        this.carregando.set(true);
+        this.loteService.obterLotePorId(ids[0]).subscribe({
+          next: (lote) => {
+            this.carregando.set(false);
+            this.loteAtivo.set(lote);
+            this.loteSomenteLeitura.set(acao === 'visualizar');
+          },
+        });
         break;
     }
+  }
+
+  voltarParaConsulta(): void {
+    this.loteAtivo.set(null);
+    this.fecharModal();
+    if (this.pesquisaRealizada()) {
+      this.buscarLotes();
+    }
+  }
+
+  abrirModalIncluir(): void {
+    this.modoModal.set('incluir');
+    this.lancamentoEmEdicao.set(null);
+    this.contaEncontrada.set(null);
+    this.erroConta.set(null);
+    this.modalAberto.set(true);
+  }
+
+  abrirModalAlterar(lancamento: Lancamento): void {
+    this.modoModal.set('alterar');
+    this.lancamentoEmEdicao.set(lancamento);
+    this.contaEncontrada.set({
+      numero: lancamento.contaCorrente,
+      titular: lancamento.nomeTitular,
+      agencia: '0001',
+      ativa: true,
+    });
+    this.erroConta.set(null);
+    this.modalAberto.set(true);
+  }
+
+  abrirModalVisualizar(lancamento: Lancamento): void {
+    this.modoModal.set('visualizar');
+    this.lancamentoEmEdicao.set(lancamento);
+    this.contaEncontrada.set({
+      numero: lancamento.contaCorrente,
+      titular: lancamento.nomeTitular,
+      agencia: '0001',
+      ativa: true,
+    });
+    this.erroConta.set(null);
+    this.modalAberto.set(true);
+  }
+
+  fecharModal(): void {
+    this.modalAberto.set(false);
+    this.lancamentoEmEdicao.set(null);
+    this.contaEncontrada.set(null);
+    this.erroConta.set(null);
+  }
+
+  buscarContaCorrente(numero: string): void {
+    this.buscandoConta.set(true);
+    this.erroConta.set(null);
+    this.contaEncontrada.set(null);
+
+    this.dominioService.buscarContaCorrente(numero).subscribe({
+      next: (conta) => {
+        this.contaEncontrada.set(conta);
+        this.buscandoConta.set(false);
+      },
+      error: (err: Error) => {
+        this.erroConta.set(err.message);
+        this.buscandoConta.set(false);
+      },
+    });
+  }
+
+  salvarLancamento(payload: LancamentoFormPayload): void {
+    const lote = this.loteAtivo();
+    if (!lote) {
+      return;
+    }
+
+    this.salvandoLancamento.set(true);
+    const emEdicao = this.lancamentoEmEdicao();
+
+    const operacao$ =
+      this.modoModal() === 'alterar' && emEdicao
+        ? this.loteService.atualizarLancamento(lote.id, emEdicao.id, payload)
+        : this.loteService.adicionarLancamento(lote.id, payload);
+
+    operacao$.subscribe({
+      next: () => {
+        this.salvandoLancamento.set(false);
+        this.fecharModal();
+        this.recarregarLoteAtivo(lote.id);
+        this.feedback.set(
+          this.modoModal() === 'alterar'
+            ? 'Lançamento atualizado com sucesso.'
+            : 'Lançamento incluído no lote com sucesso.'
+        );
+      },
+    });
+  }
+
+  duplicarLancamento(lancamento: Lancamento): void {
+    const lote = this.loteAtivo();
+    if (!lote) {
+      return;
+    }
+
+    this.carregando.set(true);
+    this.loteService.duplicarLancamento(lote.id, lancamento.id).subscribe({
+      next: () => {
+        this.carregando.set(false);
+        this.recarregarLoteAtivo(lote.id);
+        this.feedback.set(`Lançamento #${lancamento.id} duplicado com sucesso.`);
+      },
+    });
+  }
+
+  excluirLancamento(lancamento: Lancamento): void {
+    const lote = this.loteAtivo();
+    if (!lote) {
+      return;
+    }
+
+    this.carregando.set(true);
+    this.loteService.excluirLancamento(lote.id, lancamento.id).subscribe({
+      next: () => {
+        this.carregando.set(false);
+        this.recarregarLoteAtivo(lote.id);
+        this.feedback.set(`Lançamento #${lancamento.id} excluído com sucesso.`);
+      },
+    });
   }
 
   buscarLotes(simularErro = false): void {
@@ -166,5 +344,11 @@ export class ConsultaLotesPageComponent implements OnInit {
           this.carregando.set(false);
         },
       });
+  }
+
+  private recarregarLoteAtivo(loteId: number): void {
+    this.loteService.obterLotePorId(loteId).subscribe({
+      next: (loteAtualizado) => this.loteAtivo.set(loteAtualizado),
+    });
   }
 }

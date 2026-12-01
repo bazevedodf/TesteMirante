@@ -1,0 +1,151 @@
+<section class="lote-painel" aria-label="Manutenção de lançamentos do lote">
+  <div class="lote-card">
+    <header class="lote-card__header">
+      <h2 class="lote-card__title">
+        Lote #{{ lote().id }}
+        <span class="lote-card__badge">{{ lote().situacao }}</span>
+      </h2>
+
+      <button type="button" class="btn btn--secondary" (click)="voltar.emit()">
+        Voltar para Consulta
+      </button>
+    </header>
+
+    <div class="lote-card__dados">
+      <div class="dado">
+        <span class="dado__label">Id Lote</span>
+        <span class="dado__valor">{{ lote().id }}</span>
+      </div>
+      <div class="dado">
+        <span class="dado__label">Nr. Lote CCO</span>
+        <span class="dado__valor">{{ lote().nrLoteCco }}</span>
+      </div>
+      <div class="dado">
+        <span class="dado__label">Data de Entrada</span>
+        <span class="dado__valor">{{ lote().dataEntrada | dataBr }}</span>
+      </div>
+      <div class="dado">
+        <span class="dado__label">Quant. Lançamentos</span>
+        <span class="dado__valor">{{ lote().quantLancamentos }}</span>
+      </div>
+      <div class="dado">
+        <span class="dado__label">Valor Total</span>
+        <span class="dado__valor dado__valor--destaque">
+          {{ lote().valor | moedaBr: true }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lancamentos-card">
+    <header class="lancamentos-card__header">
+      <h3 class="lancamentos-card__title">Lançamentos</h3>
+    </header>
+
+    <div class="tabela-wrapper">
+      <table class="tabela" aria-label="Lançamentos do lote">
+        <thead class="tabela__head">
+          <tr>
+            <th class="tabela__th tabela__th--check" scope="col">Sel.</th>
+            <th class="tabela__th" scope="col">Id Lançamento</th>
+            <th class="tabela__th" scope="col">PA</th>
+            <th class="tabela__th" scope="col">Conta Corrente</th>
+            <th class="tabela__th" scope="col">Titular</th>
+            <th class="tabela__th" scope="col">Histórico</th>
+            <th class="tabela__th tabela__th--num" scope="col">Valor</th>
+            <th class="tabela__th" scope="col">Estorno</th>
+            <th class="tabela__th" scope="col">Situação</th>
+            <th class="tabela__th" scope="col">Situação Documento CSC</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (lote().lancamentos.length === 0) {
+            <tr>
+              <td colspan="10" class="tabela__vazio">
+                Nenhum lançamento incluído neste lote. Clique em <strong>INCLUIR</strong> para adicionar.
+              </td>
+            </tr>
+          } @else {
+            @for (item of lote().lancamentos; track item.id) {
+              <tr
+                class="tabela__row"
+                [class.tabela__row--selecionada]="selecionadoId() === item.id"
+                (click)="selecionar(item.id)"
+              >
+                <td class="tabela__td tabela__td--check" (click)="$event.stopPropagation()">
+                  <input
+                    type="checkbox"
+                    [attr.aria-label]="'Selecionar lançamento ' + item.id"
+                    [checked]="selecionadoId() === item.id"
+                    (change)="selecionar(item.id)"
+                  />
+                </td>
+                <td class="tabela__td">{{ item.id }}</td>
+                <td class="tabela__td">{{ item.pa }}</td>
+                <td class="tabela__td">{{ item.contaCorrente }}</td>
+                <td class="tabela__td">{{ item.nomeTitular }}</td>
+                <td class="tabela__td">{{ item.historico }}</td>
+                <td class="tabela__td tabela__td--num">{{ item.valor | moedaBr }}</td>
+                <td class="tabela__td">{{ item.estorno ? 'Sim' : 'Não' }}</td>
+                <td class="tabela__td">{{ item.situacao }}</td>
+                <td class="tabela__td">{{ item.situacaoDocumentoCsc }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="lancamentos-card__actions">
+      <div>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="somenteLeitura() || !lancamentoSelecionado() || carregando()"
+          (click)="aoDuplicar()"
+        >
+          DUPLICAR
+        </button>
+      </div>
+
+      <div class="lancamentos-card__actions-right">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="!lancamentoSelecionado() || carregando()"
+          (click)="aoVisualizar()"
+        >
+          VISUALIZAR
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--primary"
+          [disabled]="somenteLeitura() || carregando()"
+          (click)="incluir.emit()"
+        >
+          INCLUIR
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="somenteLeitura() || !lancamentoSelecionado() || carregando()"
+          (click)="aoAlterar()"
+        >
+          ALTERAR
+        </button>
+
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="somenteLeitura() || !lancamentoSelecionado() || carregando()"
+          (click)="aoExcluir()"
+        >
+          EXCLUIR
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>
+
