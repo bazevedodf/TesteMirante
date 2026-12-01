@@ -54,3 +54,14 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE5_filtros_lote.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 5 (`feat(filtros): implementa painel de filtros recolhivel, validador de faixas e mascara BRL`)
+
+## Fase 6 — Tela 1: Barra de Ações, Tabela e Paginação
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE6_tabela_paginacao.md`) e mockup (Passo 2)
+- [x] Criar pipes pt-BR (`moeda-br.pipe.ts`, `data-br.pipe.ts` + `.spec.ts`)
+- [x] Criar `shared/components/barra-acoes-lote/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Criar `shared/components/tabela-lotes/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Criar `shared/components/paginacao/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Integrar na `pages/consulta-lotes/`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE6_tabela_paginacao.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 6 (`feat(tabela): implementa barra de acoes, tabela de lotes, pipes pt-BR e paginacao`)

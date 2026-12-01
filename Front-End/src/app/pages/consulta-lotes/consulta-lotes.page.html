@@ -7,21 +7,43 @@
   />
 
   @if (erro()) {
-    <div class="consulta-lotes__alerta" role="alert">
+    <div class="consulta-lotes__alerta consulta-lotes__alerta--erro" role="alert">
       <span>{{ erro() }}</span>
-      <button type="button" class="consulta-lotes__retry" (click)="buscarLotes()">
+      <button type="button" class="consulta-lotes__btn-fechar" (click)="buscarLotes()">
         Tentar novamente
       </button>
     </div>
   }
 
-  <div class="consulta-lotes__status">
-    @if (carregando()) {
-      <span>Carregando lotes contábeis...</span>
-    } @else {
-      <span>
-        <strong>{{ totalItems() }}</strong> lote(s) encontrado(s) — a tabela de resultados e ações serão exibidas aqui na próxima fase.
-      </span>
-    }
-  </div>
+  @if (feedback()) {
+    <div class="consulta-lotes__alerta consulta-lotes__alerta--info" role="status">
+      <span>{{ feedback() }}</span>
+      <button type="button" class="consulta-lotes__btn-fechar" (click)="feedback.set(null)">
+        Fechar
+      </button>
+    </div>
+  }
+
+  @if (pesquisaRealizada()) {
+    <app-barra-acoes-lote
+      [quantidadeSelecionados]="selecionadosIds().length"
+      [carregando]="carregando()"
+      (acao)="executarAcaoBarra($event)"
+    />
+
+    <app-tabela-lotes
+      [lotes]="lotes()"
+      [selecionadosIds]="selecionadosIds()"
+      [carregando]="carregando()"
+      (alternarSelecao)="alternarSelecao($event)"
+      (alternarTodos)="alternarTodos($event)"
+    />
+
+    <app-paginacao
+      [paginaAtual]="paginaAtual()"
+      [totalPages]="totalPages()"
+      [totalItems]="totalItems()"
+      (mudarPagina)="aoMudarPagina($event)"
+    />
+  }
 </section>

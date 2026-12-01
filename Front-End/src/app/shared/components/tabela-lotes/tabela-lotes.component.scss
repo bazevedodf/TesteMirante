@@ -1,0 +1,137 @@
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.tabela {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.tabela__head {
+  background-color: var(--color-table-header);
+  color: var(--color-text-inverse);
+}
+
+.tabela__th {
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--check {
+    width: 44px;
+    text-align: center;
+  }
+
+  &--num {
+    text-align: right;
+  }
+}
+
+.tabela__row {
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  &--selecionada {
+    background-color: var(--color-row-selected);
+
+    &:hover {
+      background-color: var(--color-row-selected);
+    }
+  }
+}
+
+.tabela__td {
+  padding: 0.75rem 0.875rem;
+  color: var(--color-text);
+  white-space: nowrap;
+
+  &--check {
+    text-align: center;
+  }
+
+  &--num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--strong {
+    font-weight: 600;
+    color: var(--color-table-header);
+  }
+}
+
+.tabela input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+
+  &--aberto {
+    background-color: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+  }
+
+  &--enviado {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+  }
+
+  &--confirmado {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+  }
+}
+
+.tabela__estado {
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tabela__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 0.5rem;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

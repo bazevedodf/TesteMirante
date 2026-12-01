@@ -1,0 +1,77 @@
+<div class="tabela-wrapper">
+  <table class="tabela" aria-label="Resultados da consulta de lotes">
+    <thead class="tabela__head">
+      <tr>
+        <th class="tabela__th tabela__th--check" scope="col">
+          <input
+            type="checkbox"
+            aria-label="Selecionar todos os lotes da página"
+            [checked]="todosSelecionados()"
+            [disabled]="lotes().length === 0 || carregando()"
+            (change)="aoAlternarTodos($event)"
+          />
+        </th>
+        <th class="tabela__th" scope="col">ID Lote</th>
+        <th class="tabela__th" scope="col">Data Entrada</th>
+        <th class="tabela__th tabela__th--num" scope="col">Valor</th>
+        <th class="tabela__th tabela__th--num" scope="col">Quant. Lançamentos</th>
+        <th class="tabela__th" scope="col">Usuário Registro</th>
+        <th class="tabela__th" scope="col">Usuário Aprovação</th>
+        <th class="tabela__th" scope="col">Situação Lote</th>
+        <th class="tabela__th" scope="col">Data/Hora Situação Lote</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (carregando()) {
+        <tr>
+          <td colspan="9" class="tabela__estado">
+            <span class="tabela__spinner" aria-hidden="true"></span>
+            Carregando lotes contábeis...
+          </td>
+        </tr>
+      } @else if (lotes().length === 0) {
+        <tr>
+          <td colspan="9" class="tabela__estado">
+            Nenhum lote encontrado com os filtros informados.
+          </td>
+        </tr>
+      } @else {
+        @for (lote of lotes(); track lote.id) {
+          <tr
+            class="tabela__row"
+            [class.tabela__row--selecionada]="estaSelecionado(lote.id)"
+            (click)="alternarSelecao.emit(lote.id)"
+          >
+            <td class="tabela__td tabela__td--check" (click)="$event.stopPropagation()">
+              <input
+                type="checkbox"
+                [attr.aria-label]="'Selecionar lote ' + lote.id"
+                [checked]="estaSelecionado(lote.id)"
+                (change)="alternarSelecao.emit(lote.id)"
+              />
+            </td>
+            <td class="tabela__td tabela__td--strong">{{ lote.id }}</td>
+            <td class="tabela__td">{{ lote.dataEntrada | dataBr }}</td>
+            <td class="tabela__td tabela__td--num">{{ lote.valor | moedaBr }}</td>
+            <td class="tabela__td tabela__td--num">{{ lote.quantLancamentos }}</td>
+            <td class="tabela__td">{{ lote.usuarioRegistro }}</td>
+            <td class="tabela__td">{{ lote.usuarioAprovacao || '—' }}</td>
+            <td class="tabela__td">
+              <span
+                class="badge"
+                [class.badge--aberto]="lote.situacao === 'Aberto'"
+                [class.badge--enviado]="lote.situacao === 'Enviado'"
+                [class.badge--confirmado]="lote.situacao === 'Confirmado'"
+              >
+                {{ lote.situacao }}
+              </span>
+            </td>
+            <td class="tabela__td">{{ lote.dataHoraSituacao | dataBr }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+

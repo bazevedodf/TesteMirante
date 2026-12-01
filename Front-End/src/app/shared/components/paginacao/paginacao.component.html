@@ -1,0 +1,61 @@
+<nav class="paginacao" aria-label="Paginação de resultados">
+  <span class="paginacao__resumo">
+    Total: <strong>{{ totalItems() }}</strong> registro(s)
+  </span>
+
+  <div class="paginacao__controles">
+    <button
+      type="button"
+      class="paginacao__btn"
+      aria-label="Primeira página"
+      [disabled]="paginaAtual() <= 1"
+      (click)="irPara(1)"
+    >
+      &laquo;
+    </button>
+
+    <button
+      type="button"
+      class="paginacao__btn"
+      aria-label="Página anterior"
+      [disabled]="paginaAtual() <= 1"
+      (click)="irPara(paginaAtual() - 1)"
+    >
+      &lsaquo;
+    </button>
+
+    @for (pagina of paginas(); track pagina) {
+      <button
+        type="button"
+        class="paginacao__btn"
+        [class.paginacao__btn--ativa]="pagina === paginaAtual()"
+        [attr.aria-label]="'Página ' + pagina"
+        [attr.aria-current]="pagina === paginaAtual() ? 'page' : null"
+        (click)="irPara(pagina)"
+      >
+        {{ pagina }}
+      </button>
+    }
+
+    <button
+      type="button"
+      class="paginacao__btn"
+      aria-label="Próxima página"
+      [disabled]="paginaAtual() >= totalPages()"
+      (click)="irPara(paginaAtual() + 1)"
+    >
+      &rsaquo;
+    </button>
+
+    <button
+      type="button"
+      class="paginacao__btn"
+      aria-label="Última página"
+      [disabled]="paginaAtual() >= totalPages()"
+      (click)="irPara(totalPages())"
+    >
+      &raquo;
+    </button>
+  </div>
+</nav>
+

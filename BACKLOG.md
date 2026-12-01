@@ -15,7 +15,7 @@
 | **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ⏳ Pendente | — | — |
+| **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ⏳ Pendente | — | — |
 | **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ⏳ Pendente | — | — |
 
@@ -50,9 +50,9 @@
 - [x] Implementar validador customizado para faixas `De / Até`, máscara BRL e testes (`Teste/FASE5_filtros_lote.md`) — `01/12/2026`
 
 ### Fase 6 — Tela 1: Barra de Ações, Tabela e Paginação
-- [ ] Implementar barra de ações com habilitação condicional (`Alterar`, `Excluir`, `Visualizar`)
-- [ ] Implementar tabela com checkbox individual/total e formatação pt-BR
-- [ ] Implementar paginação (`<<`, `<`, página, `>`, `>>`)
+- [x] Implementar barra de ações com habilitação condicional (`Alterar`, `Excluir`, `Visualizar`) — `01/12/2026`
+- [x] Implementar tabela com checkbox individual/total e formatação pt-BR (`MoedaBrPipe`, `DataBrPipe`) — `01/12/2026`
+- [x] Implementar paginação (`<<`, `<`, página, `>`, `>>`) e testes (`Teste/FASE6_tabela_paginacao.md`) — `01/12/2026`
 
 ### Fase 7 — Tela 2: Modal "Incluir Lançamento" e Grade de Lançamentos
 - [ ] Implementar fluxo/grade de lançamentos do lote (`Visualizar`, `Incluir`, `Alterar`, `Excluir`, `Duplicar`)
