@@ -43,3 +43,14 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless`, revisão no navegador e registrar em `Teste/FASE4_layout_base.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 4 (`feat(layout): implementa ShellLayoutComponent e rota inicial ConsultaLotes`)
+
+## Fase 5 — Tela 1: Painel de Filtros Recolhível
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE5_filtros_lote.md`) e mockup (Passo 2)
+- [x] Refinar sidebar e header no `layouts/shell-layout/` conforme mockup
+- [x] Criar `shared/validators/faixa-valores.validator.ts` e `.spec.ts`
+- [x] Criar `shared/directives/brl-currency-mask.directive.ts` e `.spec.ts`
+- [x] Criar `shared/components/filtros-lote/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Integrar filtros na `pages/consulta-lotes/`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE5_filtros_lote.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 5 (`feat(filtros): implementa painel de filtros recolhivel, validador de faixas e mascara BRL`)

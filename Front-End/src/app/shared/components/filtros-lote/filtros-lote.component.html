@@ -1,0 +1,210 @@
+<section class="filtros-card" aria-label="Filtros de pesquisa de lotes">
+  <header class="filtros-card__header">
+    <div>
+      <h2 class="filtros-card__title">Filtros</h2>
+      <p class="filtros-card__subtitle">PESQUISAR LOTE OUTROS CRÉDITOS/DÉBITOS</p>
+    </div>
+
+    <button
+      type="button"
+      class="filtros-card__toggle"
+      [attr.aria-expanded]="expandido()"
+      [attr.aria-label]="expandido() ? 'Recolher filtros' : 'Expandir filtros'"
+      (click)="alternarExpansao()"
+    >
+      <svg
+        class="filtros-card__chevron"
+        [class.filtros-card__chevron--recolhido]="!expandido()"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+  </header>
+
+  @if (expandido()) {
+    <form class="filtros-form" [formGroup]="form" (ngSubmit)="aoPesquisar()" novalidate>
+      <div class="filtros-form__grid">
+        <div class="filtros-form__col">
+          <div class="campo">
+            <label class="campo__label" for="instituicaoResp">Instituição Resp.</label>
+            <select
+              id="instituicaoResp"
+              class="campo__control"
+              formControlName="instituicaoResp"
+            >
+              <option value="">Todas</option>
+              @for (inst of instituicoes(); track inst.codigo) {
+                <option [value]="inst.nome">{{ inst.nome }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="instituicao">Instituição</label>
+            <select
+              id="instituicao"
+              class="campo__control"
+              formControlName="instituicao"
+            >
+              <option value="">Todas</option>
+              @for (inst of instituicoes(); track inst.codigo) {
+                <option [value]="inst.nome">{{ inst.nome }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="situacaoLote">Situação Lote</label>
+            <select
+              id="situacaoLote"
+              class="campo__control"
+              formControlName="situacao"
+            >
+              @for (sit of situacoes; track sit.valor) {
+                <option [value]="sit.valor">{{ sit.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="filtros-form__col">
+          <fieldset class="faixa">
+            <legend class="campo__label">ID Lote</legend>
+            <div class="faixa__inputs">
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="idLoteDe">De</label>
+                <input
+                  id="idLoteDe"
+                  type="number"
+                  min="0"
+                  placeholder="De"
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroFaixa('idLoteDe')"
+                  formControlName="idLoteDe"
+                />
+              </div>
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="idLoteAte">Até</label>
+                <input
+                  id="idLoteAte"
+                  type="number"
+                  min="0"
+                  placeholder="Até"
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroFaixa('idLoteDe')"
+                  formControlName="idLoteAte"
+                />
+              </div>
+            </div>
+            @if (temErroFaixa('idLoteDe')) {
+              <p class="campo__erro" role="alert">
+                O ID inicial ("De") não pode ser maior que o ID final ("Até").
+              </p>
+            }
+          </fieldset>
+
+          <fieldset class="faixa">
+            <legend class="campo__label">Valor Lote</legend>
+            <div class="faixa__inputs">
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="valorDe">De</label>
+                <input
+                  id="valorDe"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0,00"
+                  appBrlCurrencyMask
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroFaixa('valorDe')"
+                  formControlName="valorDe"
+                />
+              </div>
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="valorAte">Até</label>
+                <input
+                  id="valorAte"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0,00"
+                  appBrlCurrencyMask
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroFaixa('valorDe')"
+                  formControlName="valorAte"
+                />
+              </div>
+            </div>
+            @if (temErroFaixa('valorDe')) {
+              <p class="campo__erro" role="alert">
+                O valor inicial ("De") não pode ser maior que o valor final ("Até").
+              </p>
+            }
+          </fieldset>
+
+          <fieldset class="faixa">
+            <legend class="campo__label">Data Entrada</legend>
+            <div class="faixa__inputs">
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="dataEntradaDe">De</label>
+                <input
+                  id="dataEntradaDe"
+                  type="date"
+                  min="1900-01-01"
+                  max="2100-12-31"
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroData('dataEntradaDe') || temErroFaixa('dataEntradaDe')"
+                  formControlName="dataEntradaDe"
+                />
+              </div>
+              <div class="faixa__item">
+                <label class="faixa__sublabel" for="dataEntradaAte">Até</label>
+                <input
+                  id="dataEntradaAte"
+                  type="date"
+                  min="1900-01-01"
+                  max="2100-12-31"
+                  class="campo__control"
+                  [class.campo__control--erro]="temErroData('dataEntradaAte') || temErroFaixa('dataEntradaDe')"
+                  formControlName="dataEntradaAte"
+                />
+              </div>
+            </div>
+            @if (temErroData('dataEntradaDe') || temErroData('dataEntradaAte')) {
+              <p class="campo__erro" role="alert">
+                Informe uma data válida (ano entre 1900 e 2100).
+              </p>
+            } @else if (temErroFaixa('dataEntradaDe')) {
+              <p class="campo__erro" role="alert">
+                A data inicial ("De") não pode ser posterior à data final ("Até").
+              </p>
+            }
+          </fieldset>
+        </div>
+      </div>
+
+      <footer class="filtros-form__actions">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          [disabled]="carregando()"
+          (click)="aoLimpar()"
+        >
+          Limpar
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          [disabled]="form.invalid || carregando()"
+        >
+          {{ carregando() ? 'Pesquisando...' : 'Pesquisar' }}
+        </button>
+      </footer>
+    </form>
+  }
+</section>
+

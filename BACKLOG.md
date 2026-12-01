@@ -14,7 +14,7 @@
 | **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ⏳ Pendente | — | — |
+| **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ⏳ Pendente | — | — |
 | **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ⏳ Pendente | — | — |
 | **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ⏳ Pendente | — | — |
@@ -46,8 +46,8 @@
 - [x] Criar shell da aplicação com sidebar (`Contábil`), header `"Outros Créditos/Débitos"`, breadcrumb, mockup (`Mockups/FASE4_layout_base.jpg`) e testes (`Teste/FASE4_layout_base.md`) — `01/12/2026`
 
 ### Fase 5 — Tela 1: Painel de Filtros Recolhível
-- [ ] Implementar componente de filtros (`ReactiveFormsModule`) com expandir/recolher
-- [ ] Implementar validador customizado para faixas `De / Até` (`ID Lote`, `Valor Lote`, `Data Entrada`)
+- [x] Implementar componente de filtros (`ReactiveFormsModule`) com expandir/recolher e refino visual da sidebar/header — `01/12/2026`
+- [x] Implementar validador customizado para faixas `De / Até`, máscara BRL e testes (`Teste/FASE5_filtros_lote.md`) — `01/12/2026`
 
 ### Fase 6 — Tela 1: Barra de Ações, Tabela e Paginação
 - [ ] Implementar barra de ações com habilitação condicional (`Alterar`, `Excluir`, `Visualizar`)

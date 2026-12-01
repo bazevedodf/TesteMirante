@@ -1,11 +1,27 @@
 <section class="consulta-lotes" aria-label="Consulta de Lotes Outros Créditos/Débitos">
-  <div class="consulta-lotes__placeholder">
-    <p class="consulta-lotes__placeholder-title">
-      Módulo Contábil — Outros Créditos/Débitos
-    </p>
-    <p class="consulta-lotes__placeholder-desc">
-      Área preparada para receber o painel de filtros, barra de ações, tabela de lotes e paginação nas próximas fases.
-    </p>
+  <app-filtros-lote
+    [instituicoes]="instituicoes()"
+    [carregando]="carregando()"
+    (pesquisar)="aoPesquisar($event)"
+    (limpar)="aoLimpar()"
+  />
+
+  @if (erro()) {
+    <div class="consulta-lotes__alerta" role="alert">
+      <span>{{ erro() }}</span>
+      <button type="button" class="consulta-lotes__retry" (click)="buscarLotes()">
+        Tentar novamente
+      </button>
+    </div>
+  }
+
+  <div class="consulta-lotes__status">
+    @if (carregando()) {
+      <span>Carregando lotes contábeis...</span>
+    } @else {
+      <span>
+        <strong>{{ totalItems() }}</strong> lote(s) encontrado(s) — a tabela de resultados e ações serão exibidas aqui na próxima fase.
+      </span>
+    }
   </div>
 </section>
-

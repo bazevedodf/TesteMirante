@@ -26,7 +26,35 @@
       </button>
     </div>
 
-    <nav aria-label="Navegação principal">
+    <div class="shell__brand" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="#003641" stroke="#003641" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M5 7 L15 7 L17.4 11.2 L11.8 18.8 Z" />
+        <path d="M18.8 7 L31 7 L26.2 15.3 L23.6 15.3 Z" />
+        <path d="M13.6 21.9 L16.2 17.5 L24.9 17.5 L18 29.5 Z" />
+      </svg>
+    </div>
+
+    <nav class="shell__nav" aria-label="Navegação principal">
+      <span class="shell__nav-decorative" title="Início" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z" />
+          <path d="M9 22V12h6v10" />
+        </svg>
+      </span>
+
+      <span class="shell__nav-decorative" title="Movimentações" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M17 3v18m0 0-4-4m4 4 4-4M7 21V3m0 0L3 7m4-4 4 4" />
+        </svg>
+      </span>
+
+      <span class="shell__nav-decorative" title="Indicadores" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+          <path d="M22 12A10 10 0 0 0 12 2v10z" />
+        </svg>
+      </span>
+
       <a
         routerLink="/"
         class="shell__nav-item shell__nav-item--ativo"
@@ -35,18 +63,25 @@
         <svg
           class="shell__nav-icon"
           viewBox="0 0 24 24"
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.8"
+          stroke-width="2"
           aria-hidden="true"
         >
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-          <path d="M8 7h8M8 11h6" />
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <path d="M8 6h8M8 10h8M8 14h2M12 14h4M8 18h2M12 18h4" />
         </svg>
         <span class="shell__nav-label">Contábil</span>
       </a>
+
+      <span class="shell__nav-decorative" title="Cartões" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path d="M2 10h20" />
+        </svg>
+      </span>
     </nav>
   </aside>
 
@@ -81,4 +116,3 @@
     </main>
   </div>
 </div>
-
