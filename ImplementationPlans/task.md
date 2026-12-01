@@ -74,3 +74,11 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE7_modal_lancamento.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 7 (`feat(lancamentos): implementa grade de lancamentos do lote e modal Incluir Lancamento`)
+
+## Fase 8 — Qualidade, Revisão Final e Entrega
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE8_entrega_final.md`)
+- [x] Otimizar `lancamento-modal.component.scss` para eliminar warning de budget e remover `.gitkeep` obsoletos
+- [x] Atualizar `README.md` definitivo
+- [x] Validar `npx ng build` (zero warnings), `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE8_entrega_final.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental final da Fase 8 (`docs: finaliza README, otimiza estilos e conclui entrega da Fase 8`)

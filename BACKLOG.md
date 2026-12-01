@@ -17,7 +17,7 @@
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ⏳ Pendente | — | — |
+| **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 
 ---
 
@@ -60,7 +60,7 @@
 - [x] Integrar ações principais da barra (`Confirmar`, `Enviar`, `Visualizar Justificativa`, `Incluir`, `Alterar`, `Visualizar`) e testes (`Teste/FASE7_modal_lancamento.md`) — `01/12/2026`
 
 ### Fase 8 — Qualidade, Testes e Entrega Final
-- [ ] Loading state, tratamento de erro simulado e acessibilidade básica (`aria-*`, teclado)
-- [ ] Testes unitários (serviços, validadores e componentes principais)
-- [ ] Revisão no navegador e atualização final do `README.md`
+- [x] Loading state, tratamento de erro simulado e acessibilidade básica (`aria-*`, teclado) — `01/12/2026`
+- [x] Testes unitários (serviços, validadores, diretiva, pipes e componentes — `56/56`) — `01/12/2026`
+- [x] Build sem warnings, revisão final, `README.md` completo e evidência (`Teste/FASE8_entrega_final.md`) — `01/12/2026`
 
