@@ -51,7 +51,7 @@ TesteMirante/
 src/
 ├── app/
 │   ├── core/
-│   │   ├── models/              # Interfaces TypeScript (Lote, Lancamento, FiltroLote, ContaCorrente, etc.)
+│   │   ├── models/              # Interfaces TypeScript em PascalCase sem sufixo .model (Lote.ts, Lancamento.ts, ContaCorrente.ts, Paginacao.ts)
 │   │   └── services/            # Serviços RxJS (API mock em memória, paginação, filtros, busca de conta)
 │   ├── layouts/                 # Shell da aplicação (sidebar "Contábil", header, breadcrumb)
 │   ├── pages/                   # Smart Components (ex.: consulta-lotes/)

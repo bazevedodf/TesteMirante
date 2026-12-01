@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | **Fase 0** | Governança, Estrutura Inicial, `GEMINI.md`, `BACKLOG.md` e `README.md` | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 1** | Setup do Ambiente, Projeto Angular 17+ Standalone e Design System | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ⏳ Pendente | — | — |
+| **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ⏳ Pendente | — | — |
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ⏳ Pendente | — | — |
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ⏳ Pendente | — | — |
@@ -35,8 +35,8 @@
 - [x] Configurar Design Tokens em tons de verde-petróleo (`_variables.scss`, `_typography.scss`, `styles.scss`) e validar build/testes (`Teste/FASE1_setup_angular.md`) — `01/12/2026`
 
 ### Fase 2 — Modelos e Dados Mock
-- [ ] Criar interfaces TypeScript (`Lote`, `Lancamento`, `FiltroLote`, `ContaCorrente`, `Historico`, `PA`, `Paginacao`)
-- [ ] Criar massa de dados mock realistas em memória
+- [x] Criar interfaces TypeScript (`Lote`, `Lancamento`, `FiltroLote`, `ContaCorrente`, `Historico`, `PA`, `Paginacao`) — `01/12/2026`
+- [x] Criar massa de dados mock realistas em memória e testes unitários (`Teste/FASE2_modelos_mock.md`) — `01/12/2026`
 
 ### Fase 3 — Camada de Serviços (RxJS)
 - [ ] Implementar serviço de Lotes e Lançamentos com `Observables` (`of` + `delay`)

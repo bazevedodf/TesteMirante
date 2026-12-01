@@ -18,3 +18,11 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE1_setup_angular.md`
 - [x] Atualizar `README.md` e `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 1 (`chore(setup): cria projeto Angular 19 standalone e design system verde-petroleo`)
+
+## Fase 2 — Modelos e Dados Mock
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE2_modelos_mock.md`)
+- [x] Criar `core/models/` (`Lote.ts`, `Lancamento.ts`, `ContaCorrente.ts`, `Paginacao.ts`, `index.ts`)
+- [x] Criar `core/mocks/dados-contabeis.mock.ts` e `dados-contabeis.mock.spec.ts`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE2_modelos_mock.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 2 (`feat(models): adiciona modelos TypeScript e massa de dados mock`)
