@@ -26,3 +26,11 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE2_modelos_mock.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 2 (`feat(models): adiciona modelos TypeScript e massa de dados mock`)
+
+## Fase 3 — Camada de Serviços RxJS
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE3_servicos_rxjs.md`)
+- [x] Criar `core/services/dominio.service.ts` e `dominio.service.spec.ts`
+- [x] Criar `core/services/lote.service.ts` e `lote.service.spec.ts`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE3_servicos_rxjs.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 3 (`feat(services): implementa LoteService e DominioService com RxJS`)

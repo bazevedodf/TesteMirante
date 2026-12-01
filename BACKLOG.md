@@ -12,7 +12,7 @@
 | **Fase 0** | Governança, Estrutura Inicial, `GEMINI.md`, `BACKLOG.md` e `README.md` | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 1** | Setup do Ambiente, Projeto Angular 17+ Standalone e Design System | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ⏳ Pendente | — | — |
+| **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ⏳ Pendente | — | — |
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ⏳ Pendente | — | — |
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ⏳ Pendente | — | — |
@@ -39,8 +39,8 @@
 - [x] Criar massa de dados mock realistas em memória e testes unitários (`Teste/FASE2_modelos_mock.md`) — `01/12/2026`
 
 ### Fase 3 — Camada de Serviços (RxJS)
-- [ ] Implementar serviço de Lotes e Lançamentos com `Observables` (`of` + `delay`)
-- [ ] Implementar filtragem, paginação, busca de Conta Corrente e ações em memória
+- [x] Implementar serviço de Lotes e Lançamentos com `Observables` (`of` + `delay`) — `01/12/2026`
+- [x] Implementar filtragem, paginação, busca de Conta Corrente, ações em memória e testes (`Teste/FASE3_servicos_rxjs.md`) — `01/12/2026`
 
 ### Fase 4 — Layout Base e Cabeçalho
 - [ ] Criar shell da aplicação com sidebar (`Contábil`), header `"Outros Créditos/Débitos"` e breadcrumb
