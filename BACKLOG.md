@@ -10,7 +10,7 @@
 | Fase | Descrição | Status | Data Início | Data Conclusão |
 |---|---|---|---|---|
 | **Fase 0** | Governança, Estrutura Inicial, `GEMINI.md`, `BACKLOG.md` e `README.md` | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 1** | Setup do Ambiente, Projeto Angular 17+ Standalone e Design System | ⏳ Pendente | — | — |
+| **Fase 1** | Setup do Ambiente, Projeto Angular 17+ Standalone e Design System | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ⏳ Pendente | — | — |
 | **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ⏳ Pendente | — | — |
 | **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ⏳ Pendente | — | — |
@@ -29,10 +29,10 @@
 - [x] Criar `.gitignore`, `ImplementationPlans/task.md`, `BACKLOG.md` e `README.md` inicial — `01/12/2026`
 
 ### Fase 1 — Setup do Ambiente, Projeto Angular e Design System
-- [ ] Verificar Node.js, npm e Angular CLI
-- [ ] Criar aplicação Angular 17+ (Standalone Components + SCSS)
-- [ ] Estruturar pastas (`core/`, `layouts/`, `pages/`, `shared/`, `styles/`)
-- [ ] Configurar Design Tokens em tons de verde-petróleo (`_variables.scss`, `_typography.scss`, `styles.scss`)
+- [x] Verificar Node.js, npm e Angular CLI — `01/12/2026`
+- [x] Criar aplicação Angular 19 (Standalone Components + SCSS) em `Front-End/` — `01/12/2026`
+- [x] Estruturar pastas (`core/`, `layouts/`, `pages/`, `shared/`, `styles/`) — `01/12/2026`
+- [x] Configurar Design Tokens em tons de verde-petróleo (`_variables.scss`, `_typography.scss`, `styles.scss`) e validar build/testes (`Teste/FASE1_setup_angular.md`) — `01/12/2026`
 
 ### Fase 2 — Modelos e Dados Mock
 - [ ] Criar interfaces TypeScript (`Lote`, `Lancamento`, `FiltroLote`, `ContaCorrente`, `Historico`, `PA`, `Paginacao`)
@@ -63,3 +63,4 @@
 - [ ] Loading state, tratamento de erro simulado e acessibilidade básica (`aria-*`, teclado)
 - [ ] Testes unitários (serviços, validadores e componentes principais)
 - [ ] Revisão no navegador e atualização final do `README.md`
+

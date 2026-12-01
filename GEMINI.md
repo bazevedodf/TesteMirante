@@ -8,6 +8,8 @@
 - **Passo a passo:** Trabalhar **um item por vez**.
 - **Aprovação obrigatória:** Nunca avançar para o próximo passo ou executar alterações técnicas sem a autorização explícita do usuário.
 - **Commits incrementais:** O desafio avalia histórico de commits incremental (evitar um único commit gigante). Sempre propor/fazer commits ao concluir etapas aprovadas.
+- **Pausa Didática (Reforço para Entrevista):** Sempre que implementar recursos-chave (Signals, `@if`/`@for`, RxJS, Reactive Forms, validadores customizados, diretivas, pipes, acessibilidade, testes unitários), fazer uma pausa explicando **o que foi usado**, **como foi usado** e **para que serve**, reforçando o domínio técnico para a apresentação final.
+- **Uma pergunta por vez:** Fazer apenas uma pergunta objetiva por vez ao aguardar confirmação do usuário.
 - **Idioma:** Comunicação, documentação e commits claros em português.
 
 ---
@@ -35,14 +37,16 @@
 #### Raiz do Repositório
 ```text
 TesteMirante/
+├── Front-End/                   # Projeto Angular 19+ (Standalone + SCSS)
+│   └── src/
 ├── ImplementationPlans/         # Planos de implementação (FASE{N}_{descricao}.md) e checklist task.md
+├── Teste/                       # Evidências e roteiros passo a passo de teste por fase/tarefa (FASE{N}_{descricao}.md)
 ├── BACKLOG.md                   # Controle de fases, status e datas de início/conclusão
 ├── GEMINI.md                    # Contexto persistente, padrões e protocolo oficial
-├── README.md                    # Documentação de instalação, execução e decisões técnicas
-└── src/                         # Projeto Angular 17+ (ou pasta dedicada)
+└── README.md                    # Documentação de instalação, execução e decisões técnicas
 ```
 
-#### Projeto Angular (`src/`)
+#### Projeto Angular (`Front-End/src/`)
 ```text
 src/
 ├── app/
@@ -92,6 +96,12 @@ src/
 - **Análise de Impacto Obrigatória:** Antes de iniciar qualquer implementação/alteração, apresentar uma análise técnica realista com **prós e contras** e o **impacto arquitetural/funcional**, perguntando explicitamente se o usuário deseja prosseguir.
 - **Sincronização de Progresso:** Informar sempre em qual passo do workflow a tarefa está e executar **um passo por vez**.
 - **Sincronização de Backlog com Data (`BACKLOG.md`):** Toda vez que uma Fase/Etapa do projeto for iniciada ou concluída, atualizar imediatamente o arquivo `BACKLOG.md` (de forma síncrona), marcando as tarefas com `[x]` ou `[ ]`, registrando obrigatoriamente a **Data da Execução/Conclusão (`DD/MM/AAAA`)** e mantendo a tabela de **Status Geral** (`⏳ Pendente`, `🔄 Em Andamento`, `✅ Concluída`) atualizada.
+- **Testes Obrigatórios a Cada Entrega (Fase/Tarefa) + Pasta `Teste/`:** Nenhuma fase ou tarefa pode ser dada como concluída sem antes passar por verificação completa no **Passo 4 — Qualidade** e registrar o roteiro em `Teste/FASE{N}_{descricao}.md`:
+  1. **Build (`ng build`)** sem erros;
+  2. **Testes unitários (`ng test --watch=false`)** cobrindo os arquivos criados/alterados na própria fase (serviços, validadores, pipes, diretivas e componentes — nunca deixar testes apenas para o final);
+  3. **Validação visual e de console no navegador** (quando houver UI), garantindo zero erros no console e responsividade Mobile/Tablet/Desktop;
+  4. **Registro em `Teste/FASE{N}_{descricao}.md`** contendo a descrição da fase/tarefa, o passo a passo reproduzível dos testes (automatizados e manuais) e o resultado obtido com data (`DD/MM/AAAA`).
+  > ❌ Nunca propor commit ou avançar de fase com build quebrado, testes falhando ou sem o arquivo da fase em `Teste/`.
 
 ### Pipeline de Execução (Antigravity Agency Workflow)
 

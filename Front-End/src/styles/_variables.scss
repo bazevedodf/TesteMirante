@@ -1,0 +1,73 @@
+// ==========================================================================
+// Design Tokens — Paleta Verde-Petróleo (Outros Créditos/Débitos)
+// ==========================================================================
+
+:root {
+  // Cores Primárias (Verde-Petróleo)
+  --color-primary: #00897b;
+  --color-primary-hover: #00796b;
+  --color-primary-dark: #004d40;
+  --color-primary-soft: #e0f2f1;
+  --color-table-header: #003641;
+  --color-row-selected: #eaf7f5;
+
+  // Superfícies e Fundos
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-toolbar-bg: #eef2f5;
+
+  // Bordas
+  --color-border: #d5dce3;
+  --color-border-strong: #b8c4d0;
+  --color-focus-ring: rgba(0, 137, 123, 0.25);
+
+  // Texto
+  --color-text: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  // Estados Semânticos
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-info: #0284c7;
+  --color-info-soft: #f0f9ff;
+
+  // Tipografia
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 0.75rem;    // 12px
+  --font-size-sm: 0.8125rem;  // 13px
+  --font-size-base: 0.875rem; // 14px
+  --font-size-md: 1rem;       // 16px
+  --font-size-lg: 1.125rem;   // 18px
+
+  // Espaçamentos e Layout
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  --sidebar-width: 72px;
+  --header-height: 60px;
+
+  // Raios e Sombras
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 20px 40px rgba(0, 36, 44, 0.22);
+
+  // Transições
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+

@@ -32,7 +32,23 @@ Aplicação front-end desenvolvida em **Angular 17+ (Standalone Components)** si
 
 ## 🚀 Como Executar
 
-*(As instruções completas de instalação e execução via `npm install` / `ng serve` serão atualizadas assim que o setup do projeto Angular for concluído na Fase 1.)*
+1. Acesse a pasta do projeto Angular:
+```bash
+cd Front-End
+```
+2. Instale as dependências:
+```bash
+npm install
+```
+3. Execute o servidor de desenvolvimento:
+```bash
+npx ng serve
+```
+4. Acesse no navegador: `http://localhost:4200`
+
+### Comandos Úteis (dentro de `Front-End/`)
+- **Build de produção:** `npx ng build`
+- **Testes unitários:** `npx ng test --watch=false --browsers=ChromeHeadless`
 
 ---
 
