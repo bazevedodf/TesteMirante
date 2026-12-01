@@ -1,0 +1,24 @@
+# Documentos locais do desafio
+*.docx
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+tmp/
+out-tsc/
+bazel-out/
+
+# IDEs e OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs e ambiente
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.local
