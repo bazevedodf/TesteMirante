@@ -34,3 +34,12 @@
 - [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE3_servicos_rxjs.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental da Fase 3 (`feat(services): implementa LoteService e DominioService com RxJS`)
+
+## Fase 4 — Layout Base e Cabeçalho
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE4_layout_base.md`)
+- [x] Criar `layouts/shell-layout/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Criar `pages/consulta-lotes/` (`.ts`, `.html`, `.scss`, `.spec.ts`)
+- [x] Atualizar `app.routes.ts` e `app.component.*`
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless`, revisão no navegador e registrar em `Teste/FASE4_layout_base.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 4 (`feat(layout): implementa ShellLayoutComponent e rota inicial ConsultaLotes`)

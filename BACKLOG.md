@@ -13,7 +13,7 @@
 | **Fase 1** | Setup do Ambiente, Projeto Angular 17+ Standalone e Design System | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 2** | Modelos TypeScript (`core/models/`) e Massa de Dados Mock | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 3** | Camada de Serviços RxJS (`core/services/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
-| **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ⏳ Pendente | — | — |
+| **Fase 4** | Layout Base e Cabeçalho (`layouts/`) | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 5** | Tela 1 — Painel de Filtros Recolhível (`ReactiveForms` + Validador Customizado) | ⏳ Pendente | — | — |
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ⏳ Pendente | — | — |
 | **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ⏳ Pendente | — | — |
@@ -43,7 +43,7 @@
 - [x] Implementar filtragem, paginação, busca de Conta Corrente, ações em memória e testes (`Teste/FASE3_servicos_rxjs.md`) — `01/12/2026`
 
 ### Fase 4 — Layout Base e Cabeçalho
-- [ ] Criar shell da aplicação com sidebar (`Contábil`), header `"Outros Créditos/Débitos"` e breadcrumb
+- [x] Criar shell da aplicação com sidebar (`Contábil`), header `"Outros Créditos/Débitos"`, breadcrumb, mockup (`Mockups/FASE4_layout_base.jpg`) e testes (`Teste/FASE4_layout_base.md`) — `01/12/2026`
 
 ### Fase 5 — Tela 1: Painel de Filtros Recolhível
 - [ ] Implementar componente de filtros (`ReactiveFormsModule`) com expandir/recolher

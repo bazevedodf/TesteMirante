@@ -1,0 +1,84 @@
+<div class="shell">
+  @if (menuMobileAberto()) {
+    <div
+      class="shell__backdrop"
+      aria-hidden="true"
+      (click)="fecharMenuMobile()"
+    ></div>
+  }
+
+  <aside
+    class="shell__sidebar"
+    [class.shell__sidebar--aberta]="menuMobileAberto()"
+    aria-label="Menu lateral"
+  >
+    <div class="shell__sidebar-mobile-header">
+      <span class="shell__sidebar-mobile-title">Módulos</span>
+      <button
+        type="button"
+        class="shell__icon-btn"
+        aria-label="Fechar menu"
+        (click)="fecharMenuMobile()"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a
+        routerLink="/"
+        class="shell__nav-item shell__nav-item--ativo"
+        (click)="fecharMenuMobile()"
+      >
+        <svg
+          class="shell__nav-icon"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          <path d="M8 7h8M8 11h6" />
+        </svg>
+        <span class="shell__nav-label">Contábil</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="shell__workspace">
+    <header class="shell__header">
+      <button
+        type="button"
+        class="shell__menu-toggle shell__icon-btn"
+        aria-label="Abrir menu lateral"
+        [attr.aria-expanded]="menuMobileAberto()"
+        (click)="alternarMenuMobile()"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18" />
+        </svg>
+      </button>
+
+      <div class="shell__header-titles">
+        <h1 class="shell__title">Outros Créditos/Débitos</h1>
+        <nav class="shell__breadcrumb" aria-label="Breadcrumb">
+          <a routerLink="/" class="shell__breadcrumb-link">Início</a>
+          <span class="shell__breadcrumb-sep" aria-hidden="true">&gt;</span>
+          <span class="shell__breadcrumb-current" aria-current="page">
+            Outros Créditos/Débitos
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
