@@ -1,10 +1,9 @@
-<div class="modal-backdrop" (click)="fechar.emit()">
+<div class="modal-backdrop">
   <div
     class="modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-lancamento-titulo"
-    (click)="$event.stopPropagation()"
   >
     <header class="modal__header">
       <h2 id="modal-lancamento-titulo" class="modal__title">
@@ -187,27 +186,194 @@
             <p class="campo__erro" role="alert">O PA é obrigatório.</p>
           }
         </div>
+
+        <div class="campo">
+          <label class="campo__label" for="idEventoLancamento">ID Evento</label>
+          <div class="conta-busca">
+            <div class="conta-busca__input-wrap">
+              <input
+                id="idEventoLancamento"
+                type="number"
+                readonly
+                placeholder="Selecione na lupa"
+                class="campo__control campo__control--readonly"
+                formControlName="idEvento"
+              />
+              <button
+                type="button"
+                class="conta-busca__btn"
+                aria-label="Pesquisar evento"
+                [disabled]="somenteLeitura()"
+                (click)="abrirPesquisaEvento.emit()"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </button>
+            </div>
+            <div class="conta-busca__titular">
+              @if (eventoSelecionado(); as ev) {
+                <span class="conta-busca__nome">{{ ev.descricao }}</span>
+              } @else if (lancamentoInicial()?.descricaoEvento) {
+                <span class="conta-busca__nome">{{ lancamentoInicial()?.descricaoEvento }}</span>
+              } @else {
+                <span class="conta-busca__hint">Clique na lupa para pesquisar um evento</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="complHistoricoLancamento">
+            Compl. Histórico <span class="campo__req">*</span>
+          </label>
+          <textarea
+            id="complHistoricoLancamento"
+            rows="2"
+            placeholder="Complemento do histórico contábil"
+            class="campo__control campo__control--textarea"
+            [class.campo__control--erro]="campoInvalido('complHistorico')"
+            formControlName="complHistorico"
+          ></textarea>
+          @if (campoInvalido('complHistorico')) {
+            <p class="campo__erro" role="alert">O complemento do histórico é obrigatório.</p>
+          }
+        </div>
+
+        <div class="secao__grid">
+          <div class="campo">
+            <label class="campo__label" for="situacaoCscLancamento">Situação</label>
+            <input
+              id="situacaoCscLancamento"
+              type="text"
+              readonly
+              class="campo__control campo__control--readonly"
+              [value]="lancamentoInicial()?.situacaoDocumentoCsc ?? 'Aguardando Processamento CCO'"
+            />
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="idDocCscLancamento">ID Doc CSC</label>
+            <input
+              id="idDocCscLancamento"
+              type="text"
+              placeholder="Opcional"
+              class="campo__control"
+              formControlName="idDocCsc"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h3 class="secao__titulo">Anexo</h3>
+        <span class="anexos__subtitulo">ANEXOS</span>
+
+        <div class="anexos__wrap">
+          <table class="anexos__tabela" aria-label="Anexos do lançamento">
+            <thead>
+              <tr>
+                <th scope="col">Nome Reduzido do Arquivo</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Data Inclusão</th>
+                <th scope="col">ID Usuário</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (anexos().length === 0) {
+                <tr>
+                  <td colspan="4" class="anexos__vazio">Nenhum registro encontrado.</td>
+                </tr>
+              } @else {
+                @for (anexo of anexos(); track anexo.id) {
+                  <tr
+                    class="anexos__row"
+                    [class.anexos__row--sel]="anexoSelecionadoId() === anexo.id"
+                    (click)="anexoSelecionadoId.set(anexo.id)"
+                  >
+                    <td>{{ anexo.nomeReduzido }}</td>
+                    <td>{{ anexo.descricao }}</td>
+                    <td>{{ anexo.dataInclusao }}</td>
+                    <td>{{ anexo.idUsuario }}</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (anexoFeedback()) {
+          <p class="anexos__info" role="status">{{ anexoFeedback() }}</p>
+        }
+
+        <div class="anexos__acoes">
+          <input
+            #inputAnexo
+            type="file"
+            hidden
+            (change)="aoSelecionarArquivo($event)"
+          />
+          <button
+            type="button"
+            class="btn btn--secondary btn--sm"
+            [disabled]="!anexoSelecionadoId()"
+            (click)="visualizarAnexo()"
+          >
+            Visualizar
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary btn--sm"
+            [disabled]="somenteLeitura()"
+            (click)="inputAnexo.click()"
+          >
+            Incluir
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary btn--sm"
+            [disabled]="somenteLeitura() || !anexoSelecionadoId()"
+            (click)="excluirAnexo()"
+          >
+            Excluir
+          </button>
+        </div>
       </section>
 
       <footer class="modal__footer">
-        <button
-          type="button"
-          class="btn btn--secondary"
-          [disabled]="salvando()"
-          (click)="fechar.emit()"
-        >
-          {{ somenteLeitura() ? 'Fechar' : 'Cancelar' }}
-        </button>
-
-        @if (!somenteLeitura()) {
-          <button
-            type="submit"
-            class="btn btn--primary"
-            [disabled]="!podeConfirmar()"
-          >
-            {{ salvando() ? 'Salvando...' : textoBotaoConfirmar() }}
-          </button>
+        @if (modo() === 'incluir') {
+          <label class="checkbox-label modal__manter" for="manterDadosTela">
+            <input
+              id="manterDadosTela"
+              type="checkbox"
+              [checked]="manterDados()"
+              (change)="alternarManterDados($event)"
+            />
+            <span>Manter dados na tela</span>
+          </label>
         }
+
+        <div class="modal__footer-btns">
+          @if (!somenteLeitura()) {
+            <button
+              type="submit"
+              class="btn btn--primary"
+              [disabled]="!podeConfirmar()"
+            >
+              {{ salvando() ? 'Salvando...' : textoBotaoConfirmar() }}
+            </button>
+          }
+
+          <button
+            type="button"
+            class="btn btn--secondary"
+            [disabled]="salvando()"
+            (click)="fechar.emit()"
+          >
+            FECHAR
+          </button>
+        </div>
       </footer>
     </form>
   </div>

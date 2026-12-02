@@ -60,13 +60,16 @@ describe('ConsultaLotesPageComponent', () => {
     expect(component.contaEncontrada()?.titular).toBe('Ana Paula Costa');
 
     component.salvarLancamento({
-      contaCorrente: '44444',
-      nomeTitular: 'Ana Paula Costa',
-      valor: 850,
-      historico: 'Lançamento Manual',
-      estorno: false,
-      documento: 'DOC-99',
-      pa: '0001 - PA Matriz',
+      manterDados: false,
+      payload: {
+        contaCorrente: '44444',
+        nomeTitular: 'Ana Paula Costa',
+        valor: 850,
+        historico: 'Lançamento Manual',
+        estorno: false,
+        documento: 'DOC-99',
+        pa: '0001 - PA Matriz',
+      },
     });
     tick(600);
     fixture.detectChanges();

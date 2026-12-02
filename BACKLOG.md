@@ -18,6 +18,7 @@
 | **Fase 6** | Tela 1 — Barra de Ações, Tabela de Resultados e Paginação | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 7** | Tela 2 — Modal "Incluir Lançamento" e Grade de Lançamentos do Lote | ✅ Concluída | 01/12/2026 | 01/12/2026 |
 | **Fase 8** | Qualidade, Testes Unitários, Acessibilidade e Documentação Final | ✅ Concluída | 01/12/2026 | 01/12/2026 |
+| **Fase 9** | Evolução Tela 2 — Documento CSC Completo, Pesquisa Evento, Anexos e Rodapé | ✅ Concluída | 02/12/2026 | 02/12/2026 |
 
 ---
 

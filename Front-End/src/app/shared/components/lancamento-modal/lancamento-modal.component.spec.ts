@@ -50,6 +50,7 @@ describe('LancamentoModalComponent', () => {
       estorno: false,
       documento: 'DOC-001',
       pa: '0001 - PA Matriz',
+      complHistorico: 'Complemento teste',
     });
     fixture.detectChanges();
 
@@ -57,9 +58,39 @@ describe('LancamentoModalComponent', () => {
     component.aoConfirmar();
     expect(spy).toHaveBeenCalledWith(
       jasmine.objectContaining({
-        contaCorrente: '44444',
-        nomeTitular: 'Ana Paula Costa',
-        valor: 1000,
+        manterDados: false,
+        payload: jasmine.objectContaining({
+          contaCorrente: '44444',
+          nomeTitular: 'Ana Paula Costa',
+          valor: 1000,
+        }),
+      })
+    );
+  });
+
+  it('deve emitir manterDados true quando checkbox estiver marcado', () => {
+    const spy = spyOn(component.confirmar, 'emit');
+    fixture.componentRef.setInput('contaEncontrada', {
+      numero: '44444',
+      titular: 'Ana Paula Costa',
+      agencia: '0001',
+      ativa: true,
+    });
+    component.manterDados.set(true);
+    component.form.patchValue({
+      contaCorrente: '44444',
+      valor: 500,
+      historico: 'Lançamento Manual',
+      documento: 'DOC-002',
+      pa: '0001 - PA Matriz',
+      complHistorico: 'Compl teste',
+    });
+    fixture.detectChanges();
+
+    component.aoConfirmar();
+    expect(spy).toHaveBeenCalledWith(
+      jasmine.objectContaining({
+        manterDados: true,
       })
     );
   });

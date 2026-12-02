@@ -128,7 +128,12 @@ export class LoteService {
       documento: payload.documento.trim(),
       descricao: payload.descricao?.trim() || undefined,
       situacao: 'Pendente',
-      situacaoDocumentoCsc: 'Aguardando Envio',
+      situacaoDocumentoCsc: 'Aguardando Processamento CCO',
+      idEvento: payload.idEvento ?? null,
+      descricaoEvento: payload.descricaoEvento,
+      complHistorico: payload.complHistorico?.trim() || undefined,
+      idDocCsc: payload.idDocCsc?.trim() || undefined,
+      anexos: payload.anexos ? structuredClone(payload.anexos) : [],
     };
 
     lote.lancamentos = [...lote.lancamentos, novoLancamento];
@@ -165,6 +170,11 @@ export class LoteService {
       estorno: payload.estorno,
       documento: payload.documento.trim(),
       descricao: payload.descricao?.trim() || undefined,
+      idEvento: payload.idEvento ?? null,
+      descricaoEvento: payload.descricaoEvento,
+      complHistorico: payload.complHistorico?.trim() || undefined,
+      idDocCsc: payload.idDocCsc?.trim() || undefined,
+      anexos: payload.anexos ? structuredClone(payload.anexos) : [],
     };
 
     lote.lancamentos = lote.lancamentos.map((item, i) =>

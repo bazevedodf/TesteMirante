@@ -1,5 +1,6 @@
 import {
   ContaCorrente,
+  EventoContabil,
   HistoricoOption,
   InstituicaoOption,
   Lote,
@@ -36,6 +37,17 @@ export const CONTAS_CORRENTES_MOCK: ContaCorrente[] = [
   { numero: '55667', titular: 'Fernanda Lima Pereira', agencia: '0003', ativa: true },
   { numero: '77889', titular: 'João Pedro Almeida', agencia: '0004', ativa: true },
   { numero: '99999', titular: 'Conta Encerrada Teste', agencia: '0001', ativa: false },
+];
+
+export const EVENTOS_CONTABEIS_MOCK: EventoContabil[] = [
+  { id: 102, codigo: '300', descricao: 'Centralizacao Titulo CSC Credito', dtInicio: '2019-12-31' },
+  { id: 103, codigo: '301', descricao: 'Centralizacao Titulo CSC Debito', dtInicio: '2019-12-31' },
+  { id: 104, codigo: '310', descricao: 'Estorno Tarifa Bancaria Manual', dtInicio: '2020-01-15' },
+  { id: 105, codigo: '320', descricao: 'Ajuste Contabil Compensacao', dtInicio: '2021-03-01' },
+  { id: 106, codigo: '330', descricao: 'Credito Operacional Cooperativa', dtInicio: '2022-06-10' },
+  { id: 107, codigo: '340', descricao: 'Debito Operacional Cooperativa', dtInicio: '2022-06-10' },
+  { id: 108, codigo: '350', descricao: 'Regularizacao Saldo Pendente CCO', dtInicio: '2023-02-20' },
+  { id: 109, codigo: '360', descricao: 'Reclassificacao Contabil CSC', dtInicio: '2024-01-05' },
 ];
 
 export const LOTES_MOCK: Lote[] = [

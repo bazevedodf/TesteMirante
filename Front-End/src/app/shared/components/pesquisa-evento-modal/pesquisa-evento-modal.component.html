@@ -1,0 +1,113 @@
+<div class="submodal-backdrop">
+  <div
+    class="submodal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="submodal-evento-titulo"
+  >
+    <header class="submodal__header">
+      <h3 id="submodal-evento-titulo" class="submodal__title">Pesquisa Evento</h3>
+    </header>
+
+    <form class="submodal__filtros" [formGroup]="form" (ngSubmit)="aoListar(1)">
+      <div class="submodal__campo">
+        <label class="submodal__label" for="campoBuscaEvento">Campo de Busca</label>
+        <select id="campoBuscaEvento" class="submodal__control" formControlName="campo">
+          <option value="id">ID Evento</option>
+          <option value="codigo">Cod. Evento</option>
+          <option value="descricao">Descrição</option>
+        </select>
+      </div>
+
+      <div class="submodal__campo submodal__campo--grow">
+        <label class="submodal__label" for="valorBuscaEvento">Valor</label>
+        <input
+          id="valorBuscaEvento"
+          type="text"
+          class="submodal__control"
+          placeholder="Digite para filtrar..."
+          formControlName="valor"
+        />
+      </div>
+
+      <button type="submit" class="btn btn--primary" [disabled]="carregando()">
+        {{ carregando() ? 'Listando...' : 'Listar' }}
+      </button>
+    </form>
+
+    <div class="tabela-wrapper">
+      <table class="tabela" aria-label="Eventos contábeis">
+        <thead class="tabela__head">
+          <tr>
+            <th scope="col">ID Evento</th>
+            <th scope="col">Cod. Evento</th>
+            <th scope="col">Descricao</th>
+            <th scope="col">Dt.Inicio</th>
+            <th scope="col">Dt.Fim</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (carregando()) {
+            <tr>
+              <td colspan="5" class="tabela__estado">Carregando eventos...</td>
+            </tr>
+          } @else if (eventos().length === 0) {
+            <tr>
+              <td colspan="5" class="tabela__estado">Nenhum evento encontrado.</td>
+            </tr>
+          } @else {
+            @for (ev of eventos(); track ev.id) {
+              <tr
+                class="tabela__row"
+                [class.tabela__row--selecionada]="eventoSelecionado()?.id === ev.id"
+                (click)="escolherLinha(ev)"
+                (dblclick)="escolherLinha(ev); aoConfirmar()"
+              >
+                <td>{{ ev.id }}</td>
+                <td>{{ ev.codigo }}</td>
+                <td>{{ ev.descricao }}</td>
+                <td>{{ ev.dtInicio | dataBr }}</td>
+                <td>{{ ev.dtFim ? (ev.dtFim | dataBr) : '' }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="submodal__paginacao">
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="paginaAtual() <= 1 || carregando()"
+        (click)="aoListar(paginaAtual() - 1)"
+      >
+        Anterior
+      </button>
+      <span class="submodal__pagina-info">Pagina {{ paginaAtual() }}</span>
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="paginaAtual() >= totalPages() || carregando()"
+        (click)="aoListar(paginaAtual() + 1)"
+      >
+        Proxima
+      </button>
+    </div>
+
+    <footer class="submodal__footer">
+      <button
+        type="button"
+        class="btn btn--primary"
+        [disabled]="!eventoSelecionado()"
+        (click)="aoConfirmar()"
+      >
+        OK
+      </button>
+      <button type="button" class="btn btn--secondary" (click)="fechar.emit()">
+        FECHAR
+      </button>
+    </footer>
+  </div>
+</div>
+

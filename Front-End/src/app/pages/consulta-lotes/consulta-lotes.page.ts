@@ -1,11 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   ContaCorrente,
+  EventoContabil,
   FiltroLote,
   HistoricoOption,
   InstituicaoOption,
   Lancamento,
-  LancamentoFormPayload,
   Lote,
   PaOption,
 } from '../../core/models';
@@ -17,11 +17,16 @@ import {
 } from '../../shared/components/barra-acoes-lote/barra-acoes-lote.component';
 import { FiltrosLoteComponent } from '../../shared/components/filtros-lote/filtros-lote.component';
 import {
+  ConfirmacaoLancamentoEvento,
   LancamentoModalComponent,
   ModoLancamentoModal,
 } from '../../shared/components/lancamento-modal/lancamento-modal.component';
 import { LoteLancamentosComponent } from '../../shared/components/lote-lancamentos/lote-lancamentos.component';
 import { PaginacaoComponent } from '../../shared/components/paginacao/paginacao.component';
+import {
+  FiltroPesquisaEvento,
+  PesquisaEventoModalComponent,
+} from '../../shared/components/pesquisa-evento-modal/pesquisa-evento-modal.component';
 import { TabelaLotesComponent } from '../../shared/components/tabela-lotes/tabela-lotes.component';
 
 @Component({
@@ -33,6 +38,7 @@ import { TabelaLotesComponent } from '../../shared/components/tabela-lotes/tabel
     PaginacaoComponent,
     LoteLancamentosComponent,
     LancamentoModalComponent,
+    PesquisaEventoModalComponent,
   ],
   templateUrl: './consulta-lotes.page.html',
   styleUrl: './consulta-lotes.page.scss',
@@ -68,6 +74,14 @@ export class ConsultaLotesPageComponent implements OnInit {
   readonly erroConta = signal<string | null>(null);
   readonly buscandoConta = signal(false);
   readonly salvandoLancamento = signal(false);
+
+  // Estado do sub-modal Pesquisa Evento
+  readonly pesquisaEventoAberto = signal(false);
+  readonly eventosLista = signal<EventoContabil[]>([]);
+  readonly eventosPagina = signal(1);
+  readonly eventosTotalPages = signal(1);
+  readonly eventosCarregando = signal(false);
+  readonly eventoSelecionado = signal<EventoContabil | null>(null);
 
   ngOnInit(): void {
     this.dominioService.listarInstituicoes().subscribe({
@@ -239,9 +253,38 @@ export class ConsultaLotesPageComponent implements OnInit {
 
   fecharModal(): void {
     this.modalAberto.set(false);
+    this.pesquisaEventoAberto.set(false);
     this.lancamentoEmEdicao.set(null);
     this.contaEncontrada.set(null);
+    this.eventoSelecionado.set(null);
     this.erroConta.set(null);
+  }
+
+  abrirPesquisaEvento(): void {
+    this.pesquisaEventoAberto.set(true);
+    this.pesquisarEventos({ campo: 'id', valor: '', page: 1 });
+  }
+
+  pesquisarEventos(filtro: FiltroPesquisaEvento): void {
+    this.eventosCarregando.set(true);
+    this.dominioService
+      .pesquisarEventos(filtro.campo, filtro.valor, {
+        page: filtro.page,
+        pageSize: 5,
+      })
+      .subscribe({
+        next: (res) => {
+          this.eventosLista.set(res.items);
+          this.eventosPagina.set(res.page);
+          this.eventosTotalPages.set(res.totalPages);
+          this.eventosCarregando.set(false);
+        },
+      });
+  }
+
+  selecionarEvento(evento: EventoContabil): void {
+    this.eventoSelecionado.set(evento);
+    this.pesquisaEventoAberto.set(false);
   }
 
   buscarContaCorrente(numero: string): void {
@@ -261,7 +304,7 @@ export class ConsultaLotesPageComponent implements OnInit {
     });
   }
 
-  salvarLancamento(payload: LancamentoFormPayload): void {
+  salvarLancamento(evento: ConfirmacaoLancamentoEvento): void {
     const lote = this.loteAtivo();
     if (!lote) {
       return;
@@ -272,18 +315,22 @@ export class ConsultaLotesPageComponent implements OnInit {
 
     const operacao$ =
       this.modoModal() === 'alterar' && emEdicao
-        ? this.loteService.atualizarLancamento(lote.id, emEdicao.id, payload)
-        : this.loteService.adicionarLancamento(lote.id, payload);
+        ? this.loteService.atualizarLancamento(lote.id, emEdicao.id, evento.payload)
+        : this.loteService.adicionarLancamento(lote.id, evento.payload);
 
     operacao$.subscribe({
       next: () => {
         this.salvandoLancamento.set(false);
-        this.fecharModal();
+        if (!evento.manterDados) {
+          this.fecharModal();
+        }
         this.recarregarLoteAtivo(lote.id);
         this.feedback.set(
           this.modoModal() === 'alterar'
             ? 'Lançamento atualizado com sucesso.'
-            : 'Lançamento incluído no lote com sucesso.'
+            : evento.manterDados
+              ? 'Lançamento incluído! Dados mantidos na tela para nova inclusão.'
+              : 'Lançamento incluído no lote com sucesso.'
         );
       },
     });

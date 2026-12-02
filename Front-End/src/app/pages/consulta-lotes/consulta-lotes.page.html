@@ -70,10 +70,25 @@
       [contaEncontrada]="contaEncontrada()"
       [erroConta]="erroConta()"
       [buscandoConta]="buscandoConta()"
+      [eventoSelecionado]="eventoSelecionado()"
+      [subModalAberto]="pesquisaEventoAberto()"
       [salvando]="salvandoLancamento()"
       (buscarConta)="buscarContaCorrente($event)"
+      (abrirPesquisaEvento)="abrirPesquisaEvento()"
       (confirmar)="salvarLancamento($event)"
       (fechar)="fecharModal()"
+    />
+  }
+
+  @if (pesquisaEventoAberto()) {
+    <app-pesquisa-evento-modal
+      [eventos]="eventosLista()"
+      [paginaAtual]="eventosPagina()"
+      [totalPages]="eventosTotalPages()"
+      [carregando]="eventosCarregando()"
+      (listar)="pesquisarEventos($event)"
+      (selecionar)="selecionarEvento($event)"
+      (fechar)="pesquisaEventoAberto.set(false)"
     />
   }
 </section>

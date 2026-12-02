@@ -82,3 +82,12 @@
 - [x] Validar `npx ng build` (zero warnings), `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE8_entrega_final.md`
 - [x] Atualizar `BACKLOG.md`
 - [x] Realizar commit incremental final da Fase 8 (`docs: finaliza README, otimiza estilos e conclui entrega da Fase 8`)
+
+## Fase 9 — Evolução Tela 2 (Conforme Prints Completos)
+- [x] Aguardar aprovação do plano (`ImplementationPlans/FASE9_evolucao_tela2.md`)
+- [x] Parte 1: Modelos (`EventoContabil`, `AnexoLancamento`), Mock e `DominioService.pesquisarEventos` + testes
+- [x] Parte 2: `Documento CSC` completo + `PesquisaEventoModalComponent` (3 arquivos + `.spec.ts`)
+- [x] Parte 3: Seção `Anexo` + `Manter dados na tela` + botões `INCLUIR`/`FECHAR` + testes
+- [x] Validar `npx ng build`, `npx ng test --watch=false --browsers=ChromeHeadless` e registrar em `Teste/FASE9_evolucao_tela2.md`
+- [x] Atualizar `BACKLOG.md`
+- [x] Realizar commit incremental da Fase 9 (`feat(tela2): adiciona Documento CSC completo, Pesquisa Evento, Anexos e Manter dados na tela`)
